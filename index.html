@@ -2100,6 +2100,174 @@
             transform: scale(0.9) !important;
         }
 
+    
+        /* ══════════════════════════════════════════════════════════════
+           FIGMA MULTIPLAYER LIVE DESIGN OVERLAY & CURSOR INTERACTIONS
+           ══════════════════════════════════════════════════════════════ */
+        #figma-live-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9990;
+            overflow: hidden;
+            transition: opacity 0.25s ease;
+        }
+
+        #figma-live-overlay.is-hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .figma-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 20px;
+            height: 20px;
+            pointer-events: none;
+            will-change: transform;
+            filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.7));
+            z-index: 9994;
+        }
+
+        .figma-bbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            border: 1.5px solid #0d99ff;
+            border-radius: 2px;
+            box-sizing: border-box;
+            z-index: 9992;
+            opacity: 0;
+            transition: opacity 0.14s ease;
+            will-change: transform, width, height, opacity;
+        }
+
+        .figma-bbox.user-bbox {
+            border-color: #0d99ff;
+            box-shadow: 0 0 0 1px rgba(13, 153, 255, 0.25);
+            z-index: 9993;
+        }
+
+        .figma-bbox.agent-bbox {
+            border-color: rgba(13, 153, 255, 0.8);
+        }
+
+        .figma-handle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #ffffff;
+            border: 1.5px solid #0d99ff;
+            box-sizing: border-box;
+        }
+
+        .figma-handle.tl { top: -3.5px; left: -3.5px; }
+        .figma-handle.tr { top: -3.5px; right: -3.5px; }
+        .figma-handle.bl { bottom: -3.5px; left: -3.5px; }
+        .figma-handle.br { bottom: -3.5px; right: -3.5px; }
+
+        .figma-dim-badge {
+            position: absolute;
+            bottom: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0d99ff;
+            color: #ffffff;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 10px;
+            font-weight: 700;
+            line-height: 1;
+            padding: 3px 6px;
+            border-radius: 3px;
+            white-space: nowrap;
+            box-shadow: 0 2px 8px rgba(13, 153, 255, 0.45);
+            letter-spacing: 0.02em;
+        }
+
+        .figma-guide-line {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9991;
+            opacity: 0;
+            transition: opacity 0.12s ease;
+            will-change: transform, opacity;
+        }
+
+        .figma-guide-x {
+            left: 0;
+            width: 100vw;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(255, 68, 56, 0.15) 0%, rgba(255, 68, 56, 0.85) 50%, rgba(255, 68, 56, 0.15) 100%);
+        }
+
+        .figma-guide-y {
+            top: 0;
+            width: 1px;
+            height: 100vh;
+            background: linear-gradient(180deg, rgba(255, 68, 56, 0.15) 0%, rgba(255, 68, 56, 0.85) 50%, rgba(255, 68, 56, 0.15) 100%);
+        }
+
+        /* Floating Design Mode Toggle Pill */
+        #figma-mode-toggle {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            z-index: 9996;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 30px;
+            background: rgba(14, 16, 24, 0.88);
+            border: 1px solid rgba(13, 153, 255, 0.5);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 18px rgba(13, 153, 255, 0.25);
+            transition: all 0.25s ease;
+        }
+
+        #figma-mode-toggle:hover {
+            transform: translateY(-2px);
+            border-color: #0d99ff;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), 0 0 24px rgba(13, 153, 255, 0.45);
+        }
+
+        #figma-mode-toggle .figma-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #0d99ff;
+            box-shadow: 0 0 8px #0d99ff;
+            transition: background 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        #figma-mode-toggle.is-off {
+            border-color: rgba(255, 255, 255, 0.18);
+            color: #99a1b3;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+        }
+
+        #figma-mode-toggle.is-off .figma-dot {
+            background: #666;
+            box-shadow: none;
+        }
+
+        @media (max-width: 768px) {
+            #figma-mode-toggle {
+                bottom: 16px;
+                left: 16px;
+                padding: 8px 13px;
+                font-size: 0.74rem;
+            }
+        }
+
     </style>
 </head>
 
@@ -3859,6 +4027,7 @@
             document.querySelectorAll('.fade-in-section').forEach(el => el.classList.add('visible'));
             renderMarqueeTracks();
             init3DCertificateCarousel();
+            initFigmaLiveMode();
 
             // Professional Scroll-Reveal for Mobile & Tablet Cards
             if ('IntersectionObserver' in window) {
@@ -4096,11 +4265,302 @@
 
         }
 
+
+        // ══════════════════════════════════════════════════════════════════════
+        // FIGMA MULTIPLAYER LIVE DESIGN ENGINE (CURSORS + BOUNDING BOXES + GUIDES)
+        // ══════════════════════════════════════════════════════════════════════
+        function initFigmaLiveMode() {
+            const overlay = document.getElementById('figma-live-overlay');
+            const toggleBtn = document.getElementById('figma-mode-toggle');
+            const toggleLabel = document.getElementById('figma-mode-label');
+            const userBbox = document.getElementById('figma-user-bbox');
+            const userDim = document.getElementById('figma-user-dim');
+            const guideX = document.getElementById('figma-guide-x');
+            const guideY = document.getElementById('figma-guide-y');
+
+            if (!overlay || !userBbox) return;
+
+            let isEnabled = true;
+            const isMobile = window.innerWidth < 768;
+            const cursorColors = [
+                '#ff4d8d', // Pink
+                '#00d2ff', // Cyan
+                '#ff9f1c', // Orange
+                '#a855f7', // Purple
+                '#22c55e', // Green
+                '#facc15', // Yellow
+                '#38bdf8', // Sky Blue
+                '#fb7185', // Rose
+                '#34d399', // Emerald
+                '#f472b6', // Magenta
+                '#60a5fa', // Blue
+                '#f97316'  // Deep Orange
+            ];
+
+            const targetSelector = 'h1, h2, h3, h4, .glass-panel, .skill-tag, .btn-glow-orange, .btn-ghost-glass, .mobile-stat-card, .hero-live-badge, .achieve-item, .cert-3d-card, .nav-links a, .social-btn, .image-placeholder img';
+
+            function createCursorSvg(color) {
+                return `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4.5 3.5L19.5 11.2L12.6 13.4L10.2 20.3L4.5 3.5Z" fill="${color}" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/>
+                </svg>`;
+            }
+
+            function createBboxEl() {
+                const box = document.createElement('div');
+                box.className = 'figma-bbox agent-bbox';
+                box.innerHTML = `
+                    <div class="figma-handle tl"></div>
+                    <div class="figma-handle tr"></div>
+                    <div class="figma-handle bl"></div>
+                    <div class="figma-handle br"></div>
+                    <div class="figma-dim-badge">0 × 0</div>
+                `;
+                overlay.appendChild(box);
+                return {
+                    el: box,
+                    dim: box.querySelector('.figma-dim-badge')
+                };
+            }
+
+            function applyBbox(bboxObj, rect, color) {
+                if (!rect || rect.width < 8 || rect.height < 8) {
+                    bboxObj.el.style.opacity = '0';
+                    return;
+                }
+                bboxObj.el.style.transform = `translate3d(${Math.round(rect.left)}px, ${Math.round(rect.top)}px, 0)`;
+                bboxObj.el.style.width = `${Math.round(rect.width)}px`;
+                bboxObj.el.style.height = `${Math.round(rect.height)}px`;
+                bboxObj.dim.textContent = `${Math.round(rect.width)} × ${Math.round(rect.height)}`;
+                if (color) {
+                    bboxObj.el.style.borderColor = color;
+                    bboxObj.dim.style.background = color;
+                    bboxObj.el.querySelectorAll('.figma-handle').forEach(h => {
+                        h.style.borderColor = color;
+                    });
+                }
+                bboxObj.el.style.opacity = '1';
+            }
+
+            // Track visible selectable elements
+            let cachedVisibleElements = [];
+            function refreshVisibleElements() {
+                const all = document.querySelectorAll(targetSelector);
+                const vh = window.innerHeight;
+                const vw = window.innerWidth;
+                cachedVisibleElements = [];
+                for (let i = 0; i < all.length; i++) {
+                    const r = all[i].getBoundingClientRect();
+                    if (r.width > 12 && r.height > 10 && r.bottom > 20 && r.top < vh - 20 && r.right > 10 && r.left < vw - 10) {
+                        cachedVisibleElements.push(all[i]);
+                    }
+                }
+            }
+            refreshVisibleElements();
+
+            // Create Autonomous Multiplayer Agents
+            const agentCount = isMobile ? 6 : 10;
+            const agents = [];
+            for (let i = 0; i < agentCount; i++) {
+                const color = cursorColors[i % cursorColors.length];
+                const cursorEl = document.createElement('div');
+                cursorEl.className = 'figma-cursor';
+                cursorEl.innerHTML = createCursorSvg(color);
+                overlay.appendChild(cursorEl);
+
+                // First 4 agents also show bounding boxes when they land on elements
+                const hasBbox = i < (isMobile ? 2 : 4);
+                const bbox = hasBbox ? createBboxEl() : null;
+
+                agents.push({
+                    el: cursorEl,
+                    color,
+                    bbox,
+                    x: Math.random() * window.innerWidth,
+                    y: Math.random() * window.innerHeight,
+                    tx: Math.random() * window.innerWidth,
+                    ty: Math.random() * window.innerHeight,
+                    targetEl: null,
+                    speed: 0.045 + Math.random() * 0.045,
+                    pauseUntil: performance.now() + Math.random() * 1200,
+                    selecting: false
+                });
+            }
+
+            function pickNewTarget(agent) {
+                if (cachedVisibleElements.length === 0) {
+                    agent.tx = 40 + Math.random() * (window.innerWidth - 80);
+                    agent.ty = 60 + Math.random() * (window.innerHeight - 120);
+                    agent.targetEl = null;
+                    return;
+                }
+                const el = cachedVisibleElements[Math.floor(Math.random() * cachedVisibleElements.length)];
+                const r = el.getBoundingClientRect();
+                agent.targetEl = el;
+                // Aim near edge or center of the element
+                agent.tx = r.left + r.width * (0.2 + Math.random() * 0.6);
+                agent.ty = r.top + r.height * (0.25 + Math.random() * 0.5);
+            }
+
+            // Real User Mouse Movement Handler
+            let currentUserTarget = null;
+            let hideUserTimer = null;
+
+            function updateUserHover(clientX, clientY) {
+                if (!isEnabled) return;
+                const rawEl = document.elementFromPoint(clientX, clientY);
+                if (!rawEl) return;
+
+                const matched = rawEl.closest(targetSelector);
+                if (!matched || matched.closest('#figma-mode-toggle') || matched.closest('#cert-lightbox')) {
+                    userBbox.style.opacity = '0';
+                    guideX.style.opacity = '0';
+                    guideY.style.opacity = '0';
+                    currentUserTarget = null;
+                    return;
+                }
+
+                currentUserTarget = matched;
+                const r = matched.getBoundingClientRect();
+                userBbox.style.transform = `translate3d(${Math.round(r.left)}px, ${Math.round(r.top)}px, 0)`;
+                userBbox.style.width = `${Math.round(r.width)}px`;
+                userBbox.style.height = `${Math.round(r.height)}px`;
+                userDim.textContent = `${Math.round(r.width)} × ${Math.round(r.height)}`;
+                userBbox.style.opacity = '1';
+
+                // Smart red alignment crosshairs aligned to element's top/left snap edges
+                guideX.style.transform = `translate3d(0, ${Math.round(r.top)}px, 0)`;
+                guideY.style.transform = `translate3d(${Math.round(r.left)}px, 0, 0)`;
+                guideX.style.opacity = '1';
+                guideY.style.opacity = '1';
+
+                clearTimeout(hideUserTimer);
+                hideUserTimer = setTimeout(() => {
+                    if (guideX) guideX.style.opacity = '0';
+                    if (guideY) guideY.style.opacity = '0';
+                }, 1400);
+            }
+
+            window.addEventListener('mousemove', (e) => {
+                updateUserHover(e.clientX, e.clientY);
+            }, { passive: true });
+
+            window.addEventListener('scroll', () => {
+                refreshVisibleElements();
+                if (currentUserTarget && isEnabled) {
+                    const r = currentUserTarget.getBoundingClientRect();
+                    if (r.bottom < 0 || r.top > window.innerHeight) {
+                        userBbox.style.opacity = '0';
+                        guideX.style.opacity = '0';
+                        guideY.style.opacity = '0';
+                    } else {
+                        userBbox.style.transform = `translate3d(${Math.round(r.left)}px, ${Math.round(r.top)}px, 0)`;
+                        guideX.style.transform = `translate3d(0, ${Math.round(r.top)}px, 0)`;
+                        guideY.style.transform = `translate3d(${Math.round(r.left)}px, 0, 0)`;
+                    }
+                }
+            }, { passive: true });
+
+            window.addEventListener('resize', refreshVisibleElements, { passive: true });
+
+            // Animation loop for multiplayer cursors
+            let lastRefresh = 0;
+            function tick(now) {
+                if (isEnabled) {
+                    if (now - lastRefresh > 900) {
+                        refreshVisibleElements();
+                        lastRefresh = now;
+                    }
+
+                    for (let i = 0; i < agents.length; i++) {
+                        const a = agents[i];
+                        const dx = a.tx - a.x;
+                        const dy = a.ty - a.y;
+                        const dist = Math.hypot(dx, dy);
+
+                        if (dist > 3) {
+                            a.x += dx * a.speed;
+                            a.y += dy * a.speed;
+                            a.selecting = false;
+                            if (a.bbox && dist > 35) {
+                                a.bbox.el.style.opacity = '0';
+                            }
+                        } else {
+                            if (!a.selecting) {
+                                a.selecting = true;
+                                a.pauseUntil = now + 700 + Math.random() * 1100;
+                                if (a.bbox && a.targetEl) {
+                                    const r = a.targetEl.getBoundingClientRect();
+                                    if (r.bottom > 0 && r.top < window.innerHeight) {
+                                        applyBbox(a.bbox, r, '#0d99ff');
+                                    }
+                                }
+                            } else if (a.bbox && a.targetEl) {
+                                const r = a.targetEl.getBoundingClientRect();
+                                if (r.bottom > 0 && r.top < window.innerHeight) {
+                                    applyBbox(a.bbox, r, '#0d99ff');
+                                } else {
+                                    a.bbox.el.style.opacity = '0';
+                                }
+                            }
+
+                            if (now > a.pauseUntil) {
+                                pickNewTarget(a);
+                            }
+                        }
+
+                        a.el.style.transform = `translate3d(${a.x.toFixed(1)}px, ${a.y.toFixed(1)}px, 0)`;
+                    }
+                }
+                requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+
+            // Toggle Button Handler
+            if (toggleBtn) {
+                toggleBtn.addEventListener('click', () => {
+                    isEnabled = !isEnabled;
+                    if (isEnabled) {
+                        overlay.classList.remove('is-hidden');
+                        toggleBtn.classList.remove('is-off');
+                        if (toggleLabel) toggleLabel.textContent = 'Live Design: ON';
+                        refreshVisibleElements();
+                    } else {
+                        overlay.classList.add('is-hidden');
+                        toggleBtn.classList.add('is-off');
+                        if (toggleLabel) toggleLabel.textContent = 'Live Design: OFF';
+                        userBbox.style.opacity = '0';
+                        guideX.style.opacity = '0';
+                        guideY.style.opacity = '0';
+                    }
+                });
+            }
+        }
+
         window.addEventListener('DOMContentLoaded', initSections);
         if (document.readyState === 'complete' || document.readyState === 'interactive') {
             initSections();
         }
     </script>
+
+    <!-- Figma Multiplayer Live Design Overlay -->
+    <div id="figma-live-overlay" aria-hidden="true">
+        <div class="figma-guide-line figma-guide-x" id="figma-guide-x"></div>
+        <div class="figma-guide-line figma-guide-y" id="figma-guide-y"></div>
+        <div class="figma-bbox user-bbox" id="figma-user-bbox">
+            <div class="figma-handle tl"></div>
+            <div class="figma-handle tr"></div>
+            <div class="figma-handle bl"></div>
+            <div class="figma-handle br"></div>
+            <div class="figma-dim-badge" id="figma-user-dim">0 × 0</div>
+        </div>
+    </div>
+
+    <!-- Design Mode Toggle Button -->
+    <button id="figma-mode-toggle" type="button" title="Toggle Live Multiplayer Design Mode">
+        <span class="figma-dot"></span>
+        <span id="figma-mode-label">Live Design: ON</span>
+    </button>
+
 </body>
 
 </html>
