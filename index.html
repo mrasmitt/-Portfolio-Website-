@@ -2291,13 +2291,17 @@
         }
 
         .figma-intro-center-badge {
-            width: 58px;
+            width: auto;
+            min-width: 180px;
             height: 58px;
+            padding: 0 28px;
             border-radius: 14px;
             background: linear-gradient(160deg, #d5d9e2 0%, #b4bac7 100%);
             color: #161820;
-            font-size: 1.65rem;
+            font-size: 1.25rem;
             font-weight: 800;
+            letter-spacing: 0.14em;
+            white-space: nowrap;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             display: flex;
             align-items: center;
@@ -2306,6 +2310,16 @@
             position: relative;
             z-index: 2;
             animation: introBadgePop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @media (max-width: 768px) {
+            .figma-intro-center-badge {
+                height: 48px;
+                padding: 0 20px;
+                font-size: 0.98rem;
+                letter-spacing: 0.1em;
+                min-width: 140px;
+            }
         }
 
         @keyframes introBadgePop {
@@ -2487,7 +2501,7 @@
 <body>
     <!-- Opening Figma Orbit Intro Curtain -->
     <div id="figma-intro-curtain" aria-hidden="true">
-        <div class="figma-intro-center-badge">A</div>
+        <div class="figma-intro-center-badge">ASMIT PRAKASH</div>
         <div class="figma-intro-pill">
             <span class="figma-intro-pill-dot"></span>
             <span id="figma-intro-status">Scanning layers...</span>
@@ -4256,13 +4270,6 @@
                 window.__figmaIntroPlayed = true;
                 runFigmaOpeningAnimation();
             }
-            const replayBtn = document.getElementById('figma-replay-btn');
-            if (replayBtn && !replayBtn.dataset.bound) {
-                replayBtn.dataset.bound = '1';
-                replayBtn.addEventListener('click', () => {
-                    runFigmaOpeningAnimation();
-                });
-            }
 
             // Professional Scroll-Reveal for Mobile & Tablet Cards
             if ('IntersectionObserver' in window) {
@@ -4535,7 +4542,7 @@
                 </svg>`;
                 curtain.appendChild(c);
 
-                const baseRadius = (isMob ? 70 : 105) + (i % 4) * (isMob ? 24 : 38);
+                const baseRadius = (isMob ? 105 : 155) + (i % 4) * (isMob ? 24 : 38);
                 // Start scattered across screen, then swoop inward into tight orbiting flocks around [A]
                 const startAngle = (i / orbitCount) * Math.PI * 2;
                 const scatterRadius = Math.max(window.innerWidth, window.innerHeight) * (0.45 + Math.random() * 0.3);
@@ -4573,6 +4580,9 @@
                 applySkeletons();
                 curtain.classList.add('is-done');
                 triggerWireframeBuildBurst(skeletonEls);
+                if (typeof window.__restartFigmaAgents7s === 'function') {
+                    window.__restartFigmaAgents7s();
+                }
             }
 
             function animateOrbit(now) {
@@ -4749,6 +4759,29 @@
             if (!overlay || !userBbox) return;
 
             let isEnabled = true;
+            let agentsActive = true;
+            let agentsStopTimer = null;
+
+            function stopAutonomousArrows() {
+                agentsActive = false;
+                for (let i = 0; i < agents.length; i++) {
+                    agents[i].el.style.transition = 'opacity 0.5s ease';
+                    agents[i].el.style.opacity = '0';
+                    if (agents[i].bbox) {
+                        agents[i].bbox.el.style.opacity = '0';
+                    }
+                }
+            }
+
+            window.__restartFigmaAgents7s = function() {
+                agentsActive = true;
+                for (let i = 0; i < agents.length; i++) {
+                    agents[i].el.style.opacity = '1';
+                }
+                clearTimeout(agentsStopTimer);
+                agentsStopTimer = setTimeout(stopAutonomousArrows, 7000);
+            };
+
             const isMobile = window.innerWidth < 768;
             const cursorColors = [
                 '#ff4d8d', // Pink
@@ -4933,7 +4966,7 @@
             // Animation loop for multiplayer cursors
             let lastRefresh = 0;
             function tick(now) {
-                if (isEnabled) {
+                if (isEnabled && agentsActive) {
                     if (now - lastRefresh > 900) {
                         refreshVisibleElements();
                         lastRefresh = now;
@@ -4982,26 +5015,7 @@
                 requestAnimationFrame(tick);
             }
             requestAnimationFrame(tick);
-
-            // Toggle Button Handler
-            if (toggleBtn) {
-                toggleBtn.addEventListener('click', () => {
-                    isEnabled = !isEnabled;
-                    if (isEnabled) {
-                        overlay.classList.remove('is-hidden');
-                        toggleBtn.classList.remove('is-off');
-                        if (toggleLabel) toggleLabel.textContent = 'Live Design: ON';
-                        refreshVisibleElements();
-                    } else {
-                        overlay.classList.add('is-hidden');
-                        toggleBtn.classList.add('is-off');
-                        if (toggleLabel) toggleLabel.textContent = 'Live Design: OFF';
-                        userBbox.style.opacity = '0';
-                        guideX.style.opacity = '0';
-                        guideY.style.opacity = '0';
-                    }
-                });
-            }
+            agentsStopTimer = setTimeout(stopAutonomousArrows, 7000);
         }
 
         window.addEventListener('DOMContentLoaded', initSections);
@@ -5021,17 +5035,6 @@
             <div class="figma-handle br"></div>
             <div class="figma-dim-badge" id="figma-user-dim">0 × 0</div>
         </div>
-    </div>
-
-    <!-- Design Mode Controls -->
-    <div id="figma-controls-wrap">
-        <button id="figma-mode-toggle" type="button" title="Toggle Live Multiplayer Design Mode">
-            <span class="figma-dot"></span>
-            <span id="figma-mode-label">Live Design: ON</span>
-        </button>
-        <button id="figma-replay-btn" type="button" title="Replay Opening Build Animation">
-            <span>↻ Replay Intro</span>
-        </button>
     </div>
 
 </body>
