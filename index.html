@@ -2268,10 +2268,232 @@
             }
         }
 
+    
+        /* ══════════════════════════════════════════════════════════════
+           OPENING FIGMA ORBIT INTRO & LIVE WIREFRAME BUILD SEQUENCE
+           ══════════════════════════════════════════════════════════════ */
+        #figma-intro-curtain {
+            position: fixed;
+            inset: 0;
+            background: #000000;
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.35s ease;
+        }
+
+        #figma-intro-curtain.is-done {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .figma-intro-center-badge {
+            width: 58px;
+            height: 58px;
+            border-radius: 14px;
+            background: linear-gradient(160deg, #d5d9e2 0%, #b4bac7 100%);
+            color: #161820;
+            font-size: 1.65rem;
+            font-weight: 800;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 36px rgba(255, 255, 255, 0.16), 0 10px 28px rgba(0, 0, 0, 0.9);
+            position: relative;
+            z-index: 2;
+            animation: introBadgePop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes introBadgePop {
+            0% { transform: scale(0.35); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .figma-intro-orbit-cursor {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            margin-top: -10px;
+            margin-left: -10px;
+            pointer-events: none;
+            will-change: transform, opacity;
+            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.9));
+        }
+
+        .figma-intro-pill {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 18px;
+            border-radius: 30px;
+            background: rgba(16, 18, 24, 0.94);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #d0d6e4;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.8rem;
+            letter-spacing: 0.03em;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
+            z-index: 3;
+            white-space: nowrap;
+        }
+
+        .figma-intro-pill-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ff5500;
+            box-shadow: 0 0 10px #ff5500;
+            animation: certPulseDot 0.9s infinite alternate;
+        }
+
+        /* Wireframe Skeleton Before Construction Burst Hits Each Element */
+        .figma-skeleton-pending {
+            opacity: 0.14 !important;
+            filter: grayscale(85%) blur(0.4px) !important;
+            outline: 1px dashed rgba(13, 153, 255, 0.55) !important;
+            outline-offset: 2px;
+            background-color: rgba(18, 24, 38, 0.35) !important;
+            transform: scale(0.985) !important;
+            transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), filter 0.28s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), outline-color 0.25s ease !important;
+        }
+
+        /* Active Blueprint Pop-In State as Agent Cursors Construct Elements */
+        .figma-wire-build {
+            outline: 1.5px solid rgba(13, 153, 255, 0.92) !important;
+            outline-offset: 2px;
+            background-color: rgba(13, 153, 255, 0.08) !important;
+            transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1), outline-color 0.35s ease, background-color 0.35s ease !important;
+        }
+
+        /* Text I-beam Cursor during live UI assembly */
+        .figma-ibeam-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 14px;
+            height: 22px;
+            pointer-events: none;
+            z-index: 9995;
+            filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.65));
+            animation: ibeamBlink 0.45s step-end infinite;
+        }
+
+        @keyframes ibeamBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.35; }
+        }
+
+        /* Snap Intersection Plus (+) Marker like Figma Guides */
+        .figma-snap-plus {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 10px;
+            height: 10px;
+            margin-top: -5px;
+            margin-left: -5px;
+            pointer-events: none;
+            z-index: 9994;
+        }
+
+        .figma-snap-plus::before,
+        .figma-snap-plus::after {
+            content: '';
+            position: absolute;
+            background: #ff4438;
+        }
+
+        .figma-snap-plus::before {
+            top: 4.5px;
+            left: 0;
+            width: 10px;
+            height: 1px;
+        }
+
+        .figma-snap-plus::after {
+            left: 4.5px;
+            top: 0;
+            width: 1px;
+            height: 10px;
+        }
+
+        /* Replay Intro Button next to Live Design Toggle */
+        #figma-controls-wrap {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            z-index: 9996;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        #figma-controls-wrap #figma-mode-toggle {
+            position: static;
+        }
+
+        #figma-replay-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 14px;
+            border-radius: 30px;
+            background: rgba(14, 16, 24, 0.88);
+            border: 1px solid rgba(255, 85, 0, 0.45);
+            color: #ffaa77;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+            transition: all 0.25s ease;
+        }
+
+        #figma-replay-btn:hover {
+            transform: translateY(-2px);
+            border-color: #ff5500;
+            color: #ffffff;
+            box-shadow: 0 10px 28px rgba(255, 85, 0, 0.35);
+        }
+
+        @media (max-width: 768px) {
+            #figma-controls-wrap {
+                bottom: 16px;
+                left: 16px;
+                gap: 6px;
+            }
+            #figma-controls-wrap #figma-mode-toggle,
+            #figma-replay-btn {
+                padding: 8px 12px;
+                font-size: 0.72rem;
+            }
+        }
+
     </style>
 </head>
 
 <body>
+    <!-- Opening Figma Orbit Intro Curtain -->
+    <div id="figma-intro-curtain" aria-hidden="true">
+        <div class="figma-intro-center-badge">A</div>
+        <div class="figma-intro-pill">
+            <span class="figma-intro-pill-dot"></span>
+            <span id="figma-intro-status">Scanning layers...</span>
+        </div>
+    </div>
+
     <!-- Ambient Dynamic Floating Neon Glow Orbs for Mobile & Tablet -->
     <div class="mobile-ambient-orb-1" aria-hidden="true"></div>
     <div class="mobile-ambient-orb-2" aria-hidden="true"></div>
@@ -4024,10 +4246,23 @@
 
         // Initialize marquee, scroll reveal observer & ensure all sections are visible on load
         function initSections() {
+            if (window.__sectionsInitialized) return;
+            window.__sectionsInitialized = true;
             document.querySelectorAll('.fade-in-section').forEach(el => el.classList.add('visible'));
             renderMarqueeTracks();
             init3DCertificateCarousel();
             initFigmaLiveMode();
+            if (!window.__figmaIntroPlayed) {
+                window.__figmaIntroPlayed = true;
+                runFigmaOpeningAnimation();
+            }
+            const replayBtn = document.getElementById('figma-replay-btn');
+            if (replayBtn && !replayBtn.dataset.bound) {
+                replayBtn.dataset.bound = '1';
+                replayBtn.addEventListener('click', () => {
+                    runFigmaOpeningAnimation();
+                });
+            }
 
             // Professional Scroll-Reveal for Mobile & Tablet Cards
             if ('IntersectionObserver' in window) {
@@ -4269,6 +4504,239 @@
         // ══════════════════════════════════════════════════════════════════════
         // FIGMA MULTIPLAYER LIVE DESIGN ENGINE (CURSORS + BOUNDING BOXES + GUIDES)
         // ══════════════════════════════════════════════════════════════════════
+
+        // ══════════════════════════════════════════════════════════════════════
+        // OPENING FIGMA ORBIT INTRO & LIVE WIREFRAME BUILD ANIMATION
+        // ══════════════════════════════════════════════════════════════════════
+        function runFigmaOpeningAnimation() {
+            const curtain = document.getElementById('figma-intro-curtain');
+            const statusText = document.getElementById('figma-intro-status');
+            if (!curtain) return;
+
+            curtain.classList.remove('is-done');
+            curtain.querySelectorAll('.figma-intro-orbit-cursor').forEach(el => el.remove());
+
+            const colors = [
+                '#ff4d8d', '#00d2ff', '#ff9f1c', '#a855f7', '#22c55e',
+                '#facc15', '#38bdf8', '#fb7185', '#34d399', '#f472b6',
+                '#60a5fa', '#f97316', '#e879f9', '#2dd4bf', '#fbbf24', '#818cf8'
+            ];
+
+            const isMob = window.innerWidth < 768;
+            const orbitCount = isMob ? 14 : 20;
+            const orbiters = [];
+
+            for (let i = 0; i < orbitCount; i++) {
+                const c = document.createElement('div');
+                c.className = 'figma-intro-orbit-cursor';
+                const col = colors[i % colors.length];
+                c.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4.5 3.5L19.5 11.2L12.6 13.4L10.2 20.3L4.5 3.5Z" fill="${col}" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/>
+                </svg>`;
+                curtain.appendChild(c);
+
+                const baseRadius = (isMob ? 70 : 105) + (i % 4) * (isMob ? 24 : 38);
+                // Start scattered across screen, then swoop inward into tight orbiting flocks around [A]
+                const startAngle = (i / orbitCount) * Math.PI * 2;
+                const scatterRadius = Math.max(window.innerWidth, window.innerHeight) * (0.45 + Math.random() * 0.3);
+
+                orbiters.push({
+                    el: c,
+                    angle: startAngle,
+                    baseRadius,
+                    scatterRadius,
+                    speed: (i % 3 === 0 ? -1 : 1) * (0.048 + (i % 4) * 0.011)
+                });
+            }
+
+            if (statusText) statusText.textContent = 'Scanning page...';
+            const startTime = performance.now();
+            const orbitDuration = 1650; // 1.65s total black-screen orbit intro
+            let finished = false;
+
+            // Prepare visible UI elements as wireframe skeletons right before curtain clears
+            const targetSelector = 'h1, h2, h3, h4, p, .glass-panel, .skill-tag, .btn-glow-orange, .btn-ghost-glass, .mobile-stat-card, .hero-live-badge, .nav .links a, .nav .logo';
+            const vh = window.innerHeight;
+            const vw = window.innerWidth;
+            const skeletonEls = Array.from(document.querySelectorAll(targetSelector)).filter(el => {
+                const r = el.getBoundingClientRect();
+                return r.width > 12 && r.height > 10 && r.bottom > 0 && r.top < vh && r.right > 0 && r.left < vw;
+            });
+
+            function applySkeletons() {
+                skeletonEls.forEach(el => el.classList.add('figma-skeleton-pending'));
+            }
+
+            function finishIntro() {
+                if (finished) return;
+                finished = true;
+                applySkeletons();
+                curtain.classList.add('is-done');
+                triggerWireframeBuildBurst(skeletonEls);
+            }
+
+            function animateOrbit(now) {
+                if (finished) return;
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / orbitDuration, 1);
+
+                if (progress > 0.6 && statusText) {
+                    statusText.textContent = 'Building live UI layers...';
+                }
+
+                // First 28%: swoop smoothly inward from edges; Middle: orbit cleanly around [A]; Last 15%: burst outward
+                let rScale;
+                if (progress < 0.28) {
+                    const t = progress / 0.28;
+                    const easeOut = 1 - Math.pow(1 - t, 3);
+                    for (let i = 0; i < orbiters.length; i++) {
+                        const o = orbiters[i];
+                        o.angle += o.speed * 0.7;
+                        const r = o.scatterRadius + (o.baseRadius - o.scatterRadius) * easeOut;
+                        const x = Math.cos(o.angle) * r;
+                        const y = Math.sin(o.angle) * r;
+                        const rotDeg = (o.angle * 180 / Math.PI) + 125;
+                        o.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${rotDeg.toFixed(1)}deg)`;
+                    }
+                } else {
+                    const burst = progress > 0.85 ? 1 + (progress - 0.85) * 9 : 1;
+                    for (let i = 0; i < orbiters.length; i++) {
+                        const o = orbiters[i];
+                        o.angle += o.speed;
+                        const wobble = Math.sin(progress * Math.PI * 4 + i) * 8;
+                        const r = (o.baseRadius + wobble) * burst;
+                        const x = Math.cos(o.angle) * r;
+                        const y = Math.sin(o.angle) * r;
+                        const rotDeg = (o.angle * 180 / Math.PI) + 125;
+                        o.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${rotDeg.toFixed(1)}deg)`;
+                    }
+                }
+
+                if (elapsed < orbitDuration) {
+                    requestAnimationFrame(animateOrbit);
+                } else {
+                    finishIntro();
+                }
+            }
+            requestAnimationFrame(animateOrbit);
+
+            // Instant skip on click
+            curtain.onclick = finishIntro;
+        }
+
+        function triggerWireframeBuildBurst(preCapturedEls) {
+            const overlay = document.getElementById('figma-live-overlay');
+            const toggleLabel = document.getElementById('figma-mode-label');
+            const prevLabel = toggleLabel ? toggleLabel.textContent : 'Live Design: ON';
+            if (toggleLabel) toggleLabel.textContent = 'Assembling UI...';
+
+            const selector = 'h1, h2, h3, h4, p, .glass-panel, .skill-tag, .btn-glow-orange, .btn-ghost-glass, .mobile-stat-card, .hero-live-badge, .nav .links a, .nav .logo';
+            const vh = window.innerHeight;
+            const visible = preCapturedEls && preCapturedEls.length ? preCapturedEls : Array.from(document.querySelectorAll(selector)).filter(el => {
+                const r = el.getBoundingClientRect();
+                return r.width > 12 && r.height > 10 && r.bottom > 0 && r.top < vh;
+            });
+
+            if (!overlay) {
+                visible.forEach(el => el.classList.remove('figma-skeleton-pending', 'figma-wire-build'));
+                return;
+            }
+
+            const isMob = window.innerWidth < 768;
+            const maxBoxes = Math.min(visible.length, isMob ? 14 : 26);
+
+            // Alignment guide lines (X + Y) and Snap (+) crosshairs
+            const gx = document.createElement('div');
+            gx.className = 'figma-guide-line figma-guide-x';
+            gx.style.opacity = '1';
+            const gy = document.createElement('div');
+            gy.className = 'figma-guide-line figma-guide-y';
+            gy.style.opacity = '1';
+            const gx2 = document.createElement('div');
+            gx2.className = 'figma-guide-line figma-guide-x';
+            gx2.style.opacity = '0.65';
+            gx2.style.background = 'linear-gradient(90deg, rgba(13,153,255,0.15) 0%, rgba(13,153,255,0.8) 50%, rgba(13,153,255,0.15) 100%)';
+            const snapPlus = document.createElement('div');
+            snapPlus.className = 'figma-snap-plus';
+
+            // Active Text I-beam cursor
+            const ibeam = document.createElement('div');
+            ibeam.className = 'figma-ibeam-cursor';
+            ibeam.innerHTML = `<svg viewBox="0 0 14 22" width="14" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 2H10M4 20H10M7 2V20" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>`;
+
+            overlay.appendChild(gx);
+            overlay.appendChild(gy);
+            overlay.appendChild(gx2);
+            overlay.appendChild(snapPlus);
+            overlay.appendChild(ibeam);
+
+            const stepDelay = isMob ? 55 : 48;
+
+            visible.forEach((el, idx) => {
+                const delay = Math.min(idx, maxBoxes) * stepDelay;
+
+                setTimeout(() => {
+                    el.classList.remove('figma-skeleton-pending');
+
+                    if (idx < maxBoxes) {
+                        const r = el.getBoundingClientRect();
+                        if (r.width >= 10 && r.height >= 8) {
+                            el.classList.add('figma-wire-build');
+
+                            const box = document.createElement('div');
+                            box.className = 'figma-bbox user-bbox';
+                            box.style.transform = `translate3d(${Math.round(r.left)}px, ${Math.round(r.top)}px, 0)`;
+                            box.style.width = `${Math.round(r.width)}px`;
+                            box.style.height = `${Math.round(r.height)}px`;
+                            box.style.opacity = '1';
+                            box.innerHTML = `
+                                <div class="figma-handle tl"></div>
+                                <div class="figma-handle tr"></div>
+                                <div class="figma-handle bl"></div>
+                                <div class="figma-handle br"></div>
+                                <div class="figma-dim-badge">${Math.round(r.width)} × ${Math.round(r.height)}</div>
+                            `;
+                            overlay.appendChild(box);
+
+                            // Snap crosshairs & I-beam to element
+                            gx.style.transform = `translate3d(0, ${Math.round(r.top)}px, 0)`;
+                            gy.style.transform = `translate3d(${Math.round(r.left)}px, 0, 0)`;
+                            gx2.style.transform = `translate3d(0, ${Math.round(r.bottom)}px, 0)`;
+                            snapPlus.style.transform = `translate3d(${Math.round(r.left)}px, ${Math.round(r.top)}px, 0)`;
+                            ibeam.style.transform = `translate3d(${Math.round(r.right - 10)}px, ${Math.round(r.top + r.height * 0.25)}px, 0)`;
+
+                            setTimeout(() => {
+                                el.classList.remove('figma-wire-build');
+                                box.style.opacity = '0';
+                                setTimeout(() => box.remove(), 220);
+                            }, 720);
+                        }
+                    }
+                }, delay);
+            });
+
+            const totalDuration = maxBoxes * stepDelay + 850;
+            setTimeout(() => {
+                // Guarantee clean cleanup of any remaining classes
+                document.querySelectorAll('.figma-skeleton-pending, .figma-wire-build').forEach(el => {
+                    el.classList.remove('figma-skeleton-pending', 'figma-wire-build');
+                });
+                gx.style.opacity = '0';
+                gy.style.opacity = '0';
+                gx2.style.opacity = '0';
+                if (toggleLabel) toggleLabel.textContent = prevLabel;
+                setTimeout(() => {
+                    gx.remove();
+                    gy.remove();
+                    gx2.remove();
+                    snapPlus.remove();
+                    ibeam.remove();
+                }, 260);
+            }, totalDuration);
+        }
+
         function initFigmaLiveMode() {
             const overlay = document.getElementById('figma-live-overlay');
             const toggleBtn = document.getElementById('figma-mode-toggle');
@@ -4555,11 +5023,16 @@
         </div>
     </div>
 
-    <!-- Design Mode Toggle Button -->
-    <button id="figma-mode-toggle" type="button" title="Toggle Live Multiplayer Design Mode">
-        <span class="figma-dot"></span>
-        <span id="figma-mode-label">Live Design: ON</span>
-    </button>
+    <!-- Design Mode Controls -->
+    <div id="figma-controls-wrap">
+        <button id="figma-mode-toggle" type="button" title="Toggle Live Multiplayer Design Mode">
+            <span class="figma-dot"></span>
+            <span id="figma-mode-label">Live Design: ON</span>
+        </button>
+        <button id="figma-replay-btn" type="button" title="Replay Opening Build Animation">
+            <span>↻ Replay Intro</span>
+        </button>
+    </div>
 
 </body>
 
